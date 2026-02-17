@@ -26,18 +26,16 @@ const Welcome = () => {
   const navigate = useNavigate()
   const [fadeOut, setFadeOut] = useState(false)
 
+  // Auto navigate after 5 seconds
   useEffect(() => {
     const timer = setTimeout(() => {
       setFadeOut(true)
-      setTimeout(() => {
-        navigate('/home')
-      }, 1000)
+      setTimeout(() => navigate('/home'), 1000)
     }, 5000)
-
     return () => clearTimeout(timer)
   }, [navigate])
 
-  // Framer Motion variants
+  // Framer Motion Variants
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: { opacity: 1, transition: { staggerChildren: 0.3 } },
@@ -46,11 +44,7 @@ const Welcome = () => {
 
   const textVariant = {
     hidden: { opacity: 0, y: 50 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { type: 'spring', stiffness: 120 },
-    },
+    visible: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 120 } },
   }
 
   const loaderVariant = {
@@ -59,13 +53,10 @@ const Welcome = () => {
   }
 
   const floatVariant = {
-    animate: {
-      y: [0, -15, 0],
-      transition: { duration: 3, repeat: Infinity, ease: 'easeInOut' },
-    },
+    animate: { y: [0, -15, 0], transition: { duration: 3, repeat: Infinity, ease: 'easeInOut' } },
   }
 
-  // Floating cinematic particles
+  // Floating particles
   const particles = [
     { size: 2, x: '10%', y: '20%', delay: 0 },
     { size: 3, x: '70%', y: '30%', delay: 1 },
@@ -93,7 +84,7 @@ const Welcome = () => {
             exit="exit"
           >
             {/* Dark cinematic overlay */}
-            <div className="absolute inset-0 bg-black/60 z-0"></div>
+            <div className="absolute inset-0 bg-black/70 z-0"></div>
 
             {/* Floating particles */}
             {particles.map((p, i) => (
@@ -106,10 +97,13 @@ const Welcome = () => {
                   top: p.y,
                   left: p.x,
                 }}
-                animate={{ x: [0, 30, 0], y: [0, -20, 0] }}
+                animate={{
+                  x: [0, 20, 0],
+                  y: [0, -15, 0],
+                }}
                 transition={{
                   repeat: Infinity,
-                  duration: 5 + i,
+                  duration: 4 + i,
                   delay: p.delay,
                   ease: 'easeInOut',
                 }}
@@ -118,12 +112,12 @@ const Welcome = () => {
 
             {/* Main Content */}
             <motion.div
-              className="relative z-20 text-center"
+              className="relative z-20 text-center px-4 md:px-0"
               variants={floatVariant}
               animate="animate"
             >
               <motion.h1
-                className="text-6xl md:text-8xl font-extrabold mb-4 text-accent-teal tracking-wide"
+                className="text-4xl sm:text-5xl md:text-6xl font-extrabold mb-2 sm:mb-4 text-accent-teal tracking-wide leading-tight"
                 variants={textVariant}
                 animate={{
                   textShadow: [
@@ -138,7 +132,7 @@ const Welcome = () => {
               </motion.h1>
 
               <motion.h1
-                className="text-6xl md:text-8xl font-extrabold mb-4 text-accent-teal tracking-wide"
+                className="text-4xl sm:text-5xl md:text-6xl font-extrabold mb-4 sm:mb-6 text-accent-teal tracking-wide leading-tight"
                 variants={textVariant}
                 animate={{
                   textShadow: [
@@ -153,18 +147,15 @@ const Welcome = () => {
               </motion.h1>
 
               <motion.p
-                className="text-xl md:text-2xl text-soft-highlight mb-8"
+                className="text-base sm:text-lg md:text-xl text-soft-highlight mb-6 sm:mb-8"
                 variants={textVariant}
               >
-                <TypingText
-                  text="Music Video & Film Director"
-                  speed={100}
-                />
+                <TypingText text="Music Video & Film Director" speed={80} />
               </motion.p>
 
               <motion.div className="flex justify-center" variants={textVariant}>
                 <motion.div
-                  className="w-16 h-16 border-4 border-accent-teal border-t-transparent rounded-full"
+                  className="w-12 h-12 sm:w-16 sm:h-16 border-4 border-accent-teal border-t-transparent rounded-full"
                   variants={loaderVariant}
                   animate="animate"
                 />
@@ -173,10 +164,10 @@ const Welcome = () => {
 
             {/* Skip Intro Button */}
             <motion.button
-              className="absolute bottom-8 right-8 z-20 px-4 py-2 rounded-lg bg-accent-teal text-black font-semibold hover:scale-105 transition"
+              className="absolute bottom-4 sm:bottom-8 right-4 sm:right-8 z-20 px-3 sm:px-4 py-2 rounded-lg bg-accent-teal text-black font-semibold hover:scale-105 transition"
               onClick={() => navigate('/home')}
               initial={{ opacity: 0 }}
-              animate={{ opacity: 1, transition: { delay: 2 } }}
+              animate={{ opacity: 1, transition: { delay: 1.5 } }}
             >
               Skip Intro
             </motion.button>
