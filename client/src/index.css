@@ -1,0 +1,124 @@
+/* src/index.css */
+@import "tailwindcss";
+
+@theme {
+  --color-bg-dark: #0B1F26;
+  --color-bg-secondary: #0F3D3E;
+  --color-accent-teal: #1FA3A3;
+  --color-accent-cta: #2ECC71;
+  --color-soft-highlight: #7FE0D6;
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #B8D1D1;
+}
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-primary);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.2;
+  }
+
+  h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--color-soft-highlight);
+    margin-bottom: 2rem;
+  }
+
+  a {
+    color: var(--color-accent-teal);
+    transition: all 0.3s ease;
+  }
+
+  a:hover {
+    color: var(--color-soft-highlight);
+  }
+}
+
+/* Custom animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes glowPulse {
+  0% { box-shadow: 0 0 5px var(--color-accent-teal); }
+  50% { box-shadow: 0 0 20px var(--color-soft-highlight); }
+  100% { box-shadow: 0 0 5px var(--color-accent-teal); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 1s ease forwards;
+}
+
+.animate-fade-out {
+  animation: fadeOut 1s ease forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.6s ease forwards;
+}
+
+.glow-effect {
+  animation: glowPulse 3s infinite;
+}
+
+.glow-effect:hover {
+  animation: glowPulse 1.5s infinite;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-accent-teal);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-soft-highlight);
+}
